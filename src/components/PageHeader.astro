@@ -3,19 +3,21 @@ interface Props {
   kicker: string;
   title: string;
   emphasis?: string;
+  suffix?: string;
   /** font treatment for the emphasis word — defaults to the italic serif */
   emphasisClass?: string;
   lede?: string;
 }
-const { kicker, title, emphasis, emphasisClass = 'serif', lede } = Astro.props;
+const { kicker, title, emphasis, suffix, emphasisClass = 'serif', lede } = Astro.props;
 ---
 
 <section class="ph">
   <div class="ph-glow glow" aria-hidden="true"></div>
   <div class="container wide ph-inner">
     <p class="kicker" data-reveal>{kicker}</p>
-    <h1 class="display ph-title" data-reveal style="--reveal-delay:80ms">
+    <h1 class:list={["display ph-title", { "ph-title--with-suffix": suffix }]} data-reveal style="--reveal-delay:80ms">
       {title} {emphasis && <span class:list={['gtext', emphasisClass]}>{emphasis}</span>}
+      {suffix && <span class="ph-suffix">{suffix}</span>}
     </h1>
     {lede && <p class="lede ph-lede" data-reveal style="--reveal-delay:150ms">{lede}</p>}
     <slot />
@@ -27,5 +29,8 @@ const { kicker, title, emphasis, emphasisClass = 'serif', lede } = Astro.props;
   .ph-glow { width: 55vw; height: 55vw; max-width: 680px; max-height: 680px; top: -18%; right: -8%; background: var(--grad-radial); opacity: 0.4; }
   .ph-inner { position: relative; z-index: 1; }
   .ph-title { font-size: clamp(2.6rem, 1.6rem + 5vw, 6rem); margin-bottom: 1.5rem; max-width: 16ch; }
+  .ph-title--with-suffix { max-width: 22ch; }
+  .ph-suffix { display: block; font-family: var(--font-display); font-size: 0.48em; line-height: 1.18; letter-spacing: -0.01em; margin-top: 0.2em; font-weight: 600; }
+  @media (max-width: 560px) { .ph-title--with-suffix { font-size: clamp(2.4rem, 10vw, 3.75rem); } }
   .ph-lede { max-width: 62ch; }
 </style>
