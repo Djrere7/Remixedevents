@@ -38,15 +38,23 @@ const known = [
     </div>
 
     <div class="container wide hero-inner">
-      <!-- Seasonal greeting: finite motion, no overlay or booking interruption. -->
+      <!-- Seasonal feature: distinct color, festive lights and finite snowfall. -->
       <div class="holiday-greeting" data-holiday-greeting hidden>
-        <div class="holiday-flakes" aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => (
-            <span style={`--flake-x:${6 + i * 11}%;--flake-delay:${-0.39 * i}s;--flake-size:${2 + i % 3}px`}></span>
+        <div class="holiday-lights" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span style={`--light-x:${4 + i * 8.35}%;--light-drop:${i % 2 ? '12px' : '5px'}`}></span>
           ))}
         </div>
-        <span class="holiday-year">Cheers to 2027!</span>
-        <span class="holiday-wish">Happy holidays from REmixed Events.</span>
+        <div class="holiday-flakes" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, i) => (
+            <span style={`--flake-x:${3 + i * 6.1}%;--flake-delay:${-0.26 * i}s;--flake-size:${3 + i % 3}px`}></span>
+          ))}
+        </div>
+        <div class="holiday-message">
+          <span class="holiday-label">Happy holidays from REmixed Events</span>
+          <span class="holiday-year">Cheers to 2027!</span>
+        </div>
+        <span class="holiday-wish">Here’s to more moments<br />worth celebrating.</span>
       </div>
       <p class="kicker hero-kicker" data-reveal>South Florida’s Female DJ Entertainment Company</p>
 
@@ -173,32 +181,78 @@ const known = [
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.2rem 1rem;
-    max-width: 100%;
-    margin: 0 0 1.2rem;
-    padding: 0.55rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: min(100%, 740px);
+    box-sizing: border-box;
+    gap: 0.75rem 1.5rem;
+    margin: 0 0 1.45rem;
+    padding: 1.7rem 1.55rem 1.15rem;
+    border: 1px solid #ddc487;
     border-radius: 1rem;
-    background: linear-gradient(115deg, rgba(39, 12, 79, 0.94), rgba(100, 23, 112, 0.92));
+    background:
+      radial-gradient(ellipse at 12% 0%, #22634a 0%, transparent 60%),
+      linear-gradient(120deg, #0b3929 0%, #07281f 92%);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25), inset 0 0 32px rgba(225,190,110,0.08);
     color: #fff;
   }
   .holiday-greeting[hidden] { display: none; }
-  .holiday-year {
-    position: relative;
-    font-family: 'Infinite Stroke', Fraunces, cursive;
-    font-size: clamp(1.5rem, 3vw, 2.05rem);
-    line-height: 1.2;
-    color: #ffd8f6;
+  .holiday-message { min-width: 0; position: relative; }
+  .holiday-label {
+    display: block;
+    font-size: 0.73rem;
+    line-height: 1.35;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #f8df9b;
+    margin-bottom: 0.25rem;
   }
-  .holiday-wish { position: relative; font-size: 0.9rem; line-height: 1.5; }
+  .holiday-year {
+    display: block;
+    font-family: 'Infinite Stroke', Fraunces, cursive;
+    font-size: clamp(2.25rem, 4.5vw, 3.7rem);
+    line-height: 1.12;
+    color: #fff4d2;
+    text-shadow: 0 1px 12px rgba(242,213,132,0.2);
+  }
+  .holiday-wish { position: relative; flex-shrink: 0; font-size: 1rem; line-height: 1.4; color: #fff; padding-bottom: 0.15rem; }
+  .holiday-lights { position: absolute; inset: 0 0 auto; height: 25px; z-index: -1; pointer-events: none; }
+  .holiday-lights::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 11px;
+    top: -7px;
+    border-bottom: 1px solid rgba(222,193,119,0.7);
+    border-radius: 50%;
+  }
+  .holiday-lights span {
+    position: absolute;
+    left: var(--light-x);
+    top: var(--light-drop);
+    height: 7px;
+    width: 5px;
+    border-radius: 2px 2px 50% 50%;
+    background: #ffe8a4;
+    box-shadow: 0 0 4px #f9dd88, 0 0 12px 3px rgba(255, 221, 130, 0.48);
+  }
+  .holiday-lights span::before {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: var(--light-drop);
+    left: 2px;
+    bottom: 100%;
+    background: rgba(222,193,119,0.55);
+  }
   .holiday-flakes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .holiday-flakes span {
     position: absolute;
     left: var(--flake-x);
-    top: -6px;
+    top: -8px;
     width: var(--flake-size);
     height: var(--flake-size);
     border-radius: 100%;
@@ -208,12 +262,15 @@ const known = [
   }
   @keyframes holiday-flurry {
     0% { transform: translate(0, -5px); opacity: 0; }
-    20% { opacity: 0.48; }
-    75% { opacity: 0.42; }
-    100% { transform: translate(13px, 90px); opacity: 0; }
+    18% { opacity: 0.65; }
+    75% { opacity: 0.52; }
+    100% { transform: translate(16px, 165px); opacity: 0; }
   }
   @media (max-width: 600px) {
-    .holiday-greeting { gap: 0.2rem 0.75rem; padding: 0.4rem 0.65rem; margin-bottom: 0.8rem; }
+    .holiday-greeting { flex-direction: column; align-items: flex-start; gap: 0.4rem; padding: 1.4rem 0.95rem 0.9rem; margin-bottom: 1rem; }
+    .holiday-label { font-size: 0.68rem; letter-spacing: 0.08em; }
+    .holiday-wish { font-size: 0.93rem; }
+    .holiday-wish br { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .holiday-flakes { display: none; }
