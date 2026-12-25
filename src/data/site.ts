@@ -40,7 +40,7 @@ export const nav = [
     href: '/experiences',
     children: [
       { label: 'Luxe Weddings', href: '/weddings' },
-      { label: 'Brand & Influencer Events', href: '/experiences#brand-influencer-events' },
+      { label: 'Corporate & Brand Events', href: '/corporate' },
       { label: 'Special Events', href: '/experiences#special-events' },
       { label: 'Production & Enhancements', href: '/experiences#production-enhancements' },
     ],
@@ -73,13 +73,13 @@ export const services: Service[] = [
   },
   {
     tag: '02',
-    title: 'Brand & Influencer Events',
+    title: 'Corporate & Brand Events',
     blurb:
-      'Miami female DJs, hosts, sound, lighting, and content-minded energy for launches, pop-ups, brand dinners, influencer events, and corporate moments.',
+      'Miami female DJs, emcees, sound and lighting for corporate events, conferences, launches, pop-ups, brand dinners and influencer events.',
     points: ['Female DJs & hosting', 'Sound & lighting', 'Content-ready moments', 'On-brand curation'],
     image: '/img/activation-aero.jpg',
     alt: 'REmixed Events female DJ entertaining guests at a Miami brand event',
-    href: '/experiences#brand-influencer-events',
+    href: '/corporate',
   },
   {
     tag: '03',

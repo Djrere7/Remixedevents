@@ -66,9 +66,15 @@ const { dark = false } = Astro.props;
     transition: background 0.4s var(--ease), backdrop-filter 0.4s var(--ease), border-color 0.4s var(--ease);
     border-bottom: 1px solid transparent;
   }
+  /* Light pages and scrolled headers use an opaque surface so underlying
+     copy and media cannot compete with the logo or the navigation. */
+  .nav:not([data-hero='dark']) {
+    background: #fbf9ff;
+    border-bottom-color: var(--line);
+  }
   .nav[data-scrolled] {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(18px) saturate(1.4);
+    background: #fbf9ff;
+    backdrop-filter: none;
     border-bottom-color: var(--line);
     box-shadow: 0 8px 30px -22px rgba(40, 16, 80, 0.4);
   }

@@ -10,7 +10,7 @@ import { testimonials, site } from '../data/site';
 // Experiences page carries the full service cards and the moments gallery.
 const known = [
   { href: '/weddings', src: '/img/wed-sparks.jpg', k: 'Luxe Weddings', c: 'Ceremony to last dance, styled and full of life.', alt: 'Bride and groom under cold sparks on a Miami Beach wedding dance floor' },
-  { href: '/experiences#brand-influencer-events', src: '/img/rere-khaled-brand.jpg', k: 'Brand & Influencer Events', c: 'Female DJ energy that feels camera-ready.', alt: 'DJ ReRe with DJ Khaled at a Miami brand event' },
+  { href: '/corporate', src: '/img/rere-khaled-brand.jpg', k: 'Corporate & Brand Events', c: 'Female DJs for conferences, activations and celebrations.', alt: 'DJ ReRe with DJ Khaled at a Miami brand event' },
   { href: '/experiences#special-events', src: '/img/prom-crowd.jpg', k: 'Special Events', c: 'Proms, galas, and private celebrations.', alt: 'Packed prom dance floor at a South Florida celebration' },
 ];
 ---
@@ -38,6 +38,24 @@ const known = [
     </div>
 
     <div class="container wide hero-inner">
+      <!-- Seasonal feature: distinct color, festive lights and finite snowfall. -->
+      <div class="holiday-greeting" data-holiday-greeting hidden>
+        <div class="holiday-lights" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span style={`--light-x:${4 + i * 8.35}%;--light-drop:${i % 2 ? '12px' : '5px'}`}></span>
+          ))}
+        </div>
+        <div class="holiday-flakes" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, i) => (
+            <span style={`--flake-x:${3 + i * 6.1}%;--flake-delay:${-0.26 * i}s;--flake-size:${3 + i % 3}px`}></span>
+          ))}
+        </div>
+        <div class="holiday-message">
+          <span class="holiday-label">Happy holidays from REmixed Events</span>
+          <span class="holiday-year">Cheers to 2027!</span>
+        </div>
+        <span class="holiday-wish">Here’s to more moments<br />worth celebrating.</span>
+      </div>
       <p class="kicker hero-kicker" data-reveal>South Florida’s Female DJ Entertainment Company</p>
 
       <h1 class="display hero-title">
@@ -158,6 +176,105 @@ const known = [
 </Base>
 
 <style>
+  /* ---------- SEASONAL GREETING ---------- */
+  .holiday-greeting {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: min(100%, 740px);
+    box-sizing: border-box;
+    gap: 0.75rem 1.5rem;
+    margin: 0 0 1.45rem;
+    padding: 1.7rem 1.55rem 1.15rem;
+    border: 1px solid #ddc487;
+    border-radius: 1rem;
+    background:
+      radial-gradient(ellipse at 12% 0%, #22634a 0%, transparent 60%),
+      linear-gradient(120deg, #0b3929 0%, #07281f 92%);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25), inset 0 0 32px rgba(225,190,110,0.08);
+    color: #fff;
+  }
+  .holiday-greeting[hidden] { display: none; }
+  .holiday-message { min-width: 0; position: relative; }
+  .holiday-label {
+    display: block;
+    font-size: 0.73rem;
+    line-height: 1.35;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #f8df9b;
+    margin-bottom: 0.25rem;
+  }
+  .holiday-year {
+    display: block;
+    font-family: 'Infinite Stroke', Fraunces, cursive;
+    font-size: clamp(2.25rem, 4.5vw, 3.7rem);
+    line-height: 1.12;
+    color: #fff4d2;
+    text-shadow: 0 1px 12px rgba(242,213,132,0.2);
+  }
+  .holiday-wish { position: relative; flex-shrink: 0; font-size: 1rem; line-height: 1.4; color: #fff; padding-bottom: 0.15rem; }
+  .holiday-lights { position: absolute; inset: 0 0 auto; height: 25px; z-index: -1; pointer-events: none; }
+  .holiday-lights::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 11px;
+    top: -7px;
+    border-bottom: 1px solid rgba(222,193,119,0.7);
+    border-radius: 50%;
+  }
+  .holiday-lights span {
+    position: absolute;
+    left: var(--light-x);
+    top: var(--light-drop);
+    height: 7px;
+    width: 5px;
+    border-radius: 2px 2px 50% 50%;
+    background: #ffe8a4;
+    box-shadow: 0 0 4px #f9dd88, 0 0 12px 3px rgba(255, 221, 130, 0.48);
+  }
+  .holiday-lights span::before {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: var(--light-drop);
+    left: 2px;
+    bottom: 100%;
+    background: rgba(222,193,119,0.55);
+  }
+  .holiday-flakes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .holiday-flakes span {
+    position: absolute;
+    left: var(--flake-x);
+    top: -8px;
+    width: var(--flake-size);
+    height: var(--flake-size);
+    border-radius: 100%;
+    background: white;
+    opacity: 0;
+    animation: holiday-flurry 4.8s var(--flake-delay) linear 1 both;
+  }
+  @keyframes holiday-flurry {
+    0% { transform: translate(0, -5px); opacity: 0; }
+    18% { opacity: 0.65; }
+    75% { opacity: 0.52; }
+    100% { transform: translate(16px, 165px); opacity: 0; }
+  }
+  @media (max-width: 600px) {
+    .holiday-greeting { flex-direction: column; align-items: flex-start; gap: 0.4rem; padding: 1.4rem 0.95rem 0.9rem; margin-bottom: 1rem; }
+    .holiday-label { font-size: 0.68rem; letter-spacing: 0.08em; }
+    .holiday-wish { font-size: 0.93rem; }
+    .holiday-wish br { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-flakes { display: none; }
+  }
   /* ---------- HERO (video) ---------- */
   .hero {
     position: relative;
@@ -445,3 +562,24 @@ const known = [
     .home-cta-tag { word-break: break-word; }
   }
 </style>
+
+<script>
+  // Midnight after January 2 in South Florida. The greeting hides automatically
+  // with no dependency on another deployment or the visitor's local time zone.
+  const holidayEndsAt = Date.parse('2027-01-03T00:00:00-05:00');
+  const holidayStartsAt = Date.parse('2026-12-25T00:00:00-05:00');
+  const greeting = document.querySelector<HTMLElement>('[data-holiday-greeting]');
+  if (greeting) {
+    const refreshHolidayGreeting = () => {
+      const now = Date.now();
+      greeting.hidden = now < holidayStartsAt || now >= holidayEndsAt;
+    };
+    refreshHolidayGreeting();
+    window.addEventListener('pageshow', refreshHolidayGreeting);
+    document.addEventListener('visibilitychange', refreshHolidayGreeting);
+    const remaining = holidayEndsAt - Date.now();
+    if (remaining > 0 && remaining <= 2147483647) {
+      window.setTimeout(refreshHolidayGreeting, remaining);
+    }
+  }
+</script>
