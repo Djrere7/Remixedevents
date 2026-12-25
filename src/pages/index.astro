@@ -38,6 +38,16 @@ const known = [
     </div>
 
     <div class="container wide hero-inner">
+      <!-- Seasonal greeting: finite motion, no overlay or booking interruption. -->
+      <div class="holiday-greeting" data-holiday-greeting hidden>
+        <div class="holiday-flakes" aria-hidden="true">
+          {Array.from({ length: 9 }, (_, i) => (
+            <span style={`--flake-x:${6 + i * 11}%;--flake-delay:${-0.39 * i}s;--flake-size:${2 + i % 3}px`}></span>
+          ))}
+        </div>
+        <span class="holiday-year">Cheers to 2027!</span>
+        <span class="holiday-wish">Happy holidays from REmixed Events.</span>
+      </div>
       <p class="kicker hero-kicker" data-reveal>South Florida’s Female DJ Entertainment Company</p>
 
       <h1 class="display hero-title">
@@ -158,6 +168,56 @@ const known = [
 </Base>
 
 <style>
+  /* ---------- SEASONAL GREETING ---------- */
+  .holiday-greeting {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 1rem;
+    max-width: 100%;
+    margin: 0 0 1.2rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 1rem;
+    background: linear-gradient(115deg, rgba(39, 12, 79, 0.94), rgba(100, 23, 112, 0.92));
+    color: #fff;
+  }
+  .holiday-greeting[hidden] { display: none; }
+  .holiday-year {
+    position: relative;
+    font-family: 'Infinite Stroke', Fraunces, cursive;
+    font-size: clamp(1.5rem, 3vw, 2.05rem);
+    line-height: 1.2;
+    color: #ffd8f6;
+  }
+  .holiday-wish { position: relative; font-size: 0.9rem; line-height: 1.5; }
+  .holiday-flakes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .holiday-flakes span {
+    position: absolute;
+    left: var(--flake-x);
+    top: -6px;
+    width: var(--flake-size);
+    height: var(--flake-size);
+    border-radius: 100%;
+    background: white;
+    opacity: 0;
+    animation: holiday-flurry 4.8s var(--flake-delay) linear 1 both;
+  }
+  @keyframes holiday-flurry {
+    0% { transform: translate(0, -5px); opacity: 0; }
+    20% { opacity: 0.48; }
+    75% { opacity: 0.42; }
+    100% { transform: translate(13px, 90px); opacity: 0; }
+  }
+  @media (max-width: 600px) {
+    .holiday-greeting { gap: 0.2rem 0.75rem; padding: 0.4rem 0.65rem; margin-bottom: 0.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-flakes { display: none; }
+  }
   /* ---------- HERO (video) ---------- */
   .hero {
     position: relative;
@@ -445,3 +505,24 @@ const known = [
     .home-cta-tag { word-break: break-word; }
   }
 </style>
+
+<script>
+  // Midnight after January 2 in South Florida. The greeting hides automatically
+  // with no dependency on another deployment or the visitor's local time zone.
+  const holidayEndsAt = Date.parse('2027-01-03T00:00:00-05:00');
+  const holidayStartsAt = Date.parse('2026-12-25T00:00:00-05:00');
+  const greeting = document.querySelector<HTMLElement>('[data-holiday-greeting]');
+  if (greeting) {
+    const refreshHolidayGreeting = () => {
+      const now = Date.now();
+      greeting.hidden = now < holidayStartsAt || now >= holidayEndsAt;
+    };
+    refreshHolidayGreeting();
+    window.addEventListener('pageshow', refreshHolidayGreeting);
+    document.addEventListener('visibilitychange', refreshHolidayGreeting);
+    const remaining = holidayEndsAt - Date.now();
+    if (remaining > 0 && remaining <= 2147483647) {
+      window.setTimeout(refreshHolidayGreeting, remaining);
+    }
+  }
+</script>
